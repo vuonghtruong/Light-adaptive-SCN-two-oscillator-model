@@ -52,27 +52,27 @@ def memory_mechanism(ax):
  # Circle/square symbols distinguish architectures; node identity follows the
  # red/blue/charcoal activity traces used throughout the manuscript.
  period_color=coupling_color='#795438'
- def label(x,y,text,fontsize=11,**kwargs):
+ def label(x,y,text,fontsize=9.5,**kwargs):
   return ax.text(x,y,text,ha='center',va='center',fontsize=fontsize,**kwargs)
  def arrow(a,b,color='#454545',width=1.25,style='-|>'):
   ax.add_patch(FancyArrowPatch(a,b,arrowstyle=style,mutation_scale=10,lw=width,color=color,shrinkA=1,shrinkB=1))
- label(.5,.990,'Light schedule  '+r'$I(t),\ \theta(t)$',fontsize=10.5,fontweight='bold')
+ label(.5,.990,'Light schedule  '+r'$I(t),\ \theta(t)$',fontsize=9.5,fontweight='bold')
  label(.5,.936,r'$\chi=1$ during entrainment; '+r'$\chi=0$ in DD',fontsize=9.2)
  for x,color in [(.015,'#F3EEE7'),(.535,'#F3EEE7')]:
   ax.add_patch(Rectangle((x,.660),.45,.235,facecolor=color,edgecolor='none'))
- label(.24,.862,'Photoperiod',fontsize=10.5,fontweight='bold')
- label(.76,.862,'Phase mismatch',fontsize=10.5,fontweight='bold')
- label(.24,.785,r'$u_P=g_{P,D}\left[\frac{1+\sin\phi_D}{2}-I\right]$',fontsize=11.5)
- label(.76,.785,r'$u_\phi=g_{\phi,D}\,I\,\sin(\theta-\phi_D)$',fontsize=11.5)
+ label(.24,.862,'Photoperiod',fontsize=9.5,fontweight='bold')
+ label(.76,.862,'Phase mismatch',fontsize=9.5,fontweight='bold')
+ label(.24,.785,r'$u_P=g_{P,D}\left[\frac{1+\sin\phi_D}{2}-I\right]$',fontsize=9.5)
+ label(.76,.785,r'$u_\phi=g_{\phi,D}\,I\,\sin(\theta-\phi_D)$',fontsize=9.5)
  label(.24,.703,r'$T_m\dot Q_D=\chi u_P-Q_D$')
  label(.76,.703,r'$T_m\dot P_D=\chi u_\phi-P_D$')
  arrow((.29,.658),(.445,.634));arrow((.71,.658),(.555,.634))
- label(.5,.600,r'$M_D=P_D+Q_D$',fontsize=11.5,fontweight='bold')
+ label(.5,.600,r'$M_D=P_D+Q_D$',fontsize=9.5,fontweight='bold')
  arrow((.45,.573),(.25,.530),period_color);arrow((.55,.573),(.75,.530),coupling_color)
- label(.24,.500,'Adaptive period  ●',fontsize=10.5,color=period_color,fontweight='bold')
- label(.76,.500,'Adaptive coupling  □',fontsize=10.5,color=coupling_color,fontweight='bold')
- label(.24,.443,r'$\tau_D=\tau_{D,0}-g_D\,\tanh M_D$',fontsize=11.5)
- label(.76,.443,r'$K_{VD}=K_{VD,0}+g_K\,\tanh M_D$',fontsize=11.5)
+ label(.24,.500,'Adaptive period  ●',fontsize=9.5,color=period_color,fontweight='bold')
+ label(.76,.500,'Adaptive coupling  □',fontsize=9.5,color=coupling_color,fontweight='bold')
+ label(.24,.443,r'$\tau_D=\tau_{D,0}-g_D\,\tanh M_D$',fontsize=9.5)
+ label(.76,.443,r'$K_{VD}=K_{VD,0}+g_K\,\tanh M_D$',fontsize=9.5)
  label(.24,.385,r'$K_{VD},\ K_{DV},\ \tau_V$ fixed',fontsize=9.2)
  label(.76,.385,r'$\tau_D,\ \tau_V,\ K_{DV}$ fixed',fontsize=9.2)
  # Convert physical diameters to axis coordinates: nodes remain true circles
@@ -83,7 +83,7 @@ def memory_mechanism(ax):
  xy={'D':(.32,.245),'V':(.68,.245),'X':(.50,.080)}
  for name,(x,y) in xy.items():
   ax.add_patch(Ellipse((x,y),*(diameter_mm/ax_mm),facecolor=REG[name],edgecolor=REG[name],lw=1.25,zorder=4))
-  label(x,y,name,fontsize=13,color='white',fontweight='bold',zorder=5)
+  label(x,y,name,fontsize=9.5,color='white',fontweight='bold',zorder=5)
  def node_edge(name,toward):
   center=np.array(xy[name]);direction=(np.array(toward)-center)*ax_mm
   return center+(radius_mm+.35)*direction/np.linalg.norm(direction)/ax_mm
@@ -102,8 +102,8 @@ def memory_mechanism(ax):
                         edgecolor=period_color,lw=.95,zorder=1))
  label(.799,.135,'Systemic history',fontsize=9.2,
        color=period_color,fontweight='bold')
- label(.799,.084,r'$\tau_X=\tau_{X,0}-g_X\,\tanh M_X$',fontsize=11)
- label(.799,.031,'Shared by both architectures',fontsize=8.5,color=period_color)
+ label(.799,.084,r'$\tau_X=\tau_{X,0}-g_X\,\tanh M_X$',fontsize=9.5)
+ label(.799,.031,'Shared by both architectures',fontsize=9.2,color=period_color)
  arrow((.598,.080),node_edge('X',(.598,.080)),period_color,1.4)
 
 
@@ -136,6 +136,53 @@ def validate_memory_decomposition():
          'passed':report['passed'],'maximum_memory_difference':error}
 
 
+def add_figure2_keys(f):
+    """Identify components, models and schedules in the space between panels."""
+    from matplotlib.transforms import Affine2D
+    # Position in physical points with the same coordinate system as the printed figure.
+    w,h=f.get_figwidth()*72,f.get_figheight()*72
+    xf=Affine2D().scale(1/w,-1/h).translate(0,1)+f.transFigure
+    ink='#222222'
+    def label(x,y,s,weight='normal',size=8.2,ha='left',color=ink):
+        return f.text(x,y,s,transform=xf,va='center',ha=ha,fontsize=size,color=color,fontweight=weight)
+    def line(x,y,x2,ls='-',color=ink,lw=1.35):
+        f.add_artist(Line2D([x,x2],[y,y],color=color,lw=lw,ls=ls,transform=xf,solid_capstyle='butt',dash_capstyle='butt'))
+    def symbol(x,y,marker,c=ink,face=None,ms=4.3,mew=.90):
+        f.add_artist(Line2D([x],[y],linestyle='None',marker=marker,ms=ms,markerfacecolor=c if face is None else face,markeredgecolor=c,markeredgewidth=mew,transform=xf))
+    # The three keyed component colors are limited to the schematic.
+    left=59
+    label(left,166.5,'Model components','bold',8.6)
+    for i,(k,name) in enumerate([('D','Dorsal SCN'),('V','Ventral SCN'),('X','Systemic feedback')]):
+        y=180.4+15.7*i
+        f.add_artist(Circle((left+5.8,y),5.8,transform=xf,facecolor=REG[k],edgecolor='none'))
+        label(left+5.8,y-.1,k,weight='bold',size=8.,ha='center',color='white')
+        label(left+16.2,y,name,size=8.5)
+    # B uses architecture symbols only. The star is the selected solution.
+    symbol(55.8,243.6,'*',ms=7.4,mew=.55)
+    label(63.0,243.6,'Selected fit')
+    # Directly below C, link grayscale shapes to both comparison panels.
+    y=352.2
+    label(171.6,y,'Models (B, C)','bold')
+    symbol(239.2,y,'o',c='#555555',ms=4.5)
+    label(245.6,y,'Adaptive period')
+    symbol(323.1,y,'s',c='#555555',face='white',ms=4.6)
+    label(329.6,y,'Adaptive coupling')
+    line(419.0,y,427.0,lw=1.4)
+    label(430.6,y,'Target (C)')
+    y=367.6
+    label(171.6,y,'Schedules (C–E)','bold')
+    for i,key in enumerate(ORDER):
+        x=248.2+47.5*i
+        line(x,y,x+12,color=COL[key],lw=2.65)
+        label(x+16.0,y,key)
+    y=496.9
+    label(171.6,y,'DD periods (D, E)','bold')
+    line(250.4,y,266.6);label(270.4,y,'D')
+    line(296.5,y,312.7,ls='--');label(316.5,y,'V')
+    symbol(364.4,y,'o',c='#111111',face='#bdbdbd',ms=4.5,mew=.8)
+    label(370.4,y,'Selected gain (D, E)')
+
+
 def main2():
  from architecture_sensitivity import build
  data=build();data[np.isclose(data.gain_scale,1)].to_csv(TABLES/'Figure2_selected_gain_operating_points.csv',index=False)
@@ -147,9 +194,9 @@ def main2():
                 .875,architecture_height_mm/height_mm])
  letter(ax,'A',x=-.095,y=1.005);memory_mechanism(ax)
  # A has the full printable width; the objective and endpoint readouts share
- # one compact row. Symbols, fixed parameters and search design are captioned.
+ # one compact row. The keys below C explain the symbols and schedule colors.
  endpoint_row=f.add_gridspec(1,4,left=.105,right=.98,
-                            bottom=105.75/height_mm,top=130.75/height_mm,wspace=.52)
+                            bottom=105.75/height_mm,top=130.75/height_mm,wspace=.60)
  ax=f.add_subplot(endpoint_row[0]);letter(ax,'B',x=-.50,y=1.08);score_panel(ax)
  ax.set_xticklabels(['D\nperiod','Coupling'])
  ax.set_ylabel('Penalized objective\n'+r'($\times 10^6$)')
@@ -160,7 +207,7 @@ def main2():
   text.set(ha='left' if index==0 else 'right',va='center')
  a=[f.add_subplot(endpoint_row[i]) for i in range(1,4)];letter(a[0],'C',x=-.43,y=1.08);comparison_rows(a)
  for ax,title in zip(a,['Behavior (h)','Ex vivo SCN (h)','D–V gap (h)']):
-  ax.set_ylabel('');ax.set_title(title,pad=5,fontsize=8.5)
+  ax.set_ylabel('');ax.set_title(title.replace('Ex vivo',r'$\mathit{Ex\ vivo}$'),pad=5,fontsize=8.5)
   ax.tick_params(axis='x',labelrotation=45)
  from matplotlib.ticker import FuncFormatter,MaxNLocator
  # Pair every scale and reference across the two architectures. In particular,
@@ -175,12 +222,12 @@ def main2():
  ratio_limits=(10.**np.floor(np.log10(finite_ratio.min())),10.**np.ceil(np.log10(finite_ratio.max())))
  shared_limits=[(-driver_limit,driver_limit),(-12.7,12.7),period_limits,ratio_limits]
  for i,arch in enumerate(['D-period-X','coupling-X']):
-  bottom_mm,top_mm=[(60.,87.),(16.,43.)][i]
+  bottom_mm,top_mm=[(60.,87.),(14.5,41.5)][i]
   sub=f.add_gridspec(1,4,left=.105,right=.98,bottom=bottom_mm/height_mm,
-                     top=top_mm/height_mm,wspace=.52)
+                     top=top_mm/height_mm,wspace=.60)
   axes=[f.add_subplot(sub[j]) for j in range(4)]
-  f.text(.021,(top_mm+4)/height_mm,'DE'[i],fontsize=11,fontweight='bold',va='bottom')
-  f.text(.105,(top_mm+4)/height_mm,['Adaptive period','Adaptive coupling'][i],
+  f.text(.021,(top_mm+1.5)/height_mm,'DE'[i],fontsize=11,fontweight='bold',va='bottom')
+  f.text(.105,(top_mm+1.5)/height_mm,['Adaptive period','Adaptive coupling'][i],
          fontsize=9.5,fontweight='bold',va='bottom')
   paired_axes.append(axes)
   z=data[data.architecture==arch]
@@ -223,6 +270,7 @@ def main2():
   selected[arch]={'selected_seed':q['seed'],'selected_final_objective':q['final_diagnostic_score'],'all_run_final_objectives':[r['final_diagnostic_score'] for r in runs],'selected_is_lowest_recorded_final_objective':q['final_diagnostic_score']==min(r['final_diagnostic_score'] for r in runs)}
  checks={'paired_y_limits':{name:[list(paired_axes[i][j].get_ylim()) for i in range(2)] for j,name in enumerate(['gain_driver_rad_h','circular_phase_h','regional_period_h','release_locking_ratio'])},'all_paired_y_limits_identical':all(np.array_equal(paired_axes[0][j].get_ylim(),paired_axes[1][j].get_ylim()) for j in range(4)),'matching_references':{'gain_driver':'horizontal dotted zero in both','circular_phase':'horizontal and vertical dotted zero in both','regional_period':'horizontal dotted 24 h and vertical dotted driver zero in both; D solid and V dashed','release_locking_ratio':'horizontal dashed one and vertical dotted driver zero in both'},'selected_fits':selected,'scope':'Best among three completed recorded search seeds per architecture, not a proof of a global optimum. Gain sweeps perturb the selected solution; only gain scale one is that selected fit.'}
  (ROOT/'validation/Figure2_display_checks.json').write_text(json.dumps(checks,indent=2)+'\n',encoding='utf-8')
+ add_figure2_keys(f)
  save(f,'Figure_2')
 
 def s3():

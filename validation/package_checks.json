@@ -440,6 +440,10 @@
       "passed": true
     },
     {
+      "test": "Receiver-first systemic coupling symbols in every architecture",
+      "passed": true
+    },
+    {
       "test": "Table S3 all 15 fixed settings match the simulation and fitting protocol",
       "passed": true
     },
@@ -540,6 +544,10 @@
       "test": "Figure_2.svg enlarged text",
       "passed": true,
       "minimum_base_font_pt": 8.0
+    },
+    {
+      "test": "Figure 2 component, model, schedule and line keys",
+      "passed": true
     },
     {
       "test": "Figure_3.svg width and no separate H model",

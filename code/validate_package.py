@@ -108,6 +108,12 @@ def new_supplement_checks():
   for name,value in selected['parameters'].items():
    r=g.loc[name];params_ok &= r.selected_seed==selected['seed'] and r.role=='fitted' and np.isclose(r.value,value,rtol=1e-12,atol=1e-12) and np.allclose([r.lower_bound,r.upper_bound],selected['bounds'][name],rtol=1e-12,atol=1e-12) and np.isclose(r.shared_final_score,selected['final_diagnostic_score'],rtol=1e-12,atol=1e-12)
  add('Table S3 all 65 fitted values, bounds, seeds and scores match selected registry',params_ok)
+ # The stored parameter identifiers are shared with the original search files.
+ expected_symbols={'kx_d':'KDX','kx_v':'KVX','ksx':'KX,SCN'}
+ labels=fitted[fitted.parameter.isin(expected_symbols)]
+ add('Receiver-first systemic coupling symbols in every architecture',
+     all(group.set_index('parameter').symbol.to_dict()==expected_symbols and len(group)==3
+         for _,group in labels.groupby('architecture')) and set(labels.architecture)==set(ARCHITECTURES))
  fixed=pd.read_csv(TABLES/'Table_S3_fixed_model_settings.csv').set_index('parameter');reference=parameter_registry.reference_parameters()
  constants={'SCN memory e-folding time':reference['mem_tau_d'],'Systemic memory e-folding time':reference['mem_tau_x'],'Behavioral D weight':.8,'SCN-to-X D weight':.8,'Initial D phase':.35,'Initial V phase':0.,'Initial X phase':-.2,'Initial memories':0.,'Light exposure duration':720.,'DD duration':336.,'Primary/final integration step':fit.DT_FINAL,'Saved signal sampling interval':.25,'Screening/initial-ensemble step':fit.DT,'Adaptive-period lower clip':16.,'Adaptive-period upper clip':34.}
  add('Table S3 all 15 fixed settings match the simulation and fitting protocol',len(fixed)==15 and set(fixed.index)==set(constants) and all(np.isclose(fixed.loc[name,'value'],value,rtol=0,atol=1e-12) for name,value in constants.items()))
@@ -395,6 +401,11 @@ def main():
   # For math text, use the largest span as the base font, excluding reduced superscripts/subscripts.
   sizes=[max(float(m) for child in e.iter() for m in re.findall(r'font-size:\s*([\d.]+)px',child.attrib.get('style',''))) for e in r.iter() if e.tag.endswith('}text') and any('font-size:' in child.attrib.get('style','') for child in e.iter())]
   checks.append({'test':p.name+' enlarged text','passed':bool(sizes and min(sizes)>=7.2-1e-6),'minimum_base_font_pt':min(sizes) if sizes else None})
+  if p.stem=='Figure_2':
+   keys=['Dorsal SCN','Ventral SCN','Systemic feedback','Selected fit','Models (B, C)',
+         'Adaptive period','Adaptive coupling','Target (C)','Schedules (C–E)',
+         'DD periods (D, E)','Selected gain (D, E)',*ORDER]
+   checks.append({'test':'Figure 2 component, model, schedule and line keys','passed':all(key in t for key in keys)})
   if p.stem=='Figure_3':checks.append({'test':'Figure 3K no unexplained intact-behavior reference','passed':'intact' not in t.lower()})
  report={'passed':all(c['passed'] for c in checks),'checks':checks};(ROOT/'validation/package_checks.json').write_text(json.dumps(report,indent=2))
  # Export numerical control contrasts from the regenerated simulations.

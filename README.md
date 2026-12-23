@@ -65,6 +65,21 @@ checksummed files.
 
 ## Analysis and display conventions
 
+Coupling subscripts list the receiver first and the sender second. The code and
+archived fits retain their original parameter names.
+
+| Direction | Manuscript | CSV symbol | Parameter |
+| --- | --- | --- | --- |
+| X → dorsal SCN | $K_{DX}$ | `KDX` | `kx_d` |
+| X → ventral SCN | $K_{VX}$ | `KVX` | `kx_v` |
+| Composite SCN → X | $K_{X,\mathrm{SCN}}$ | `KX,SCN` | `ksx` |
+
+The [fitted parameter file](tables/Table_S3_fitted_parameters.csv) contains
+the estimates and bounds for manuscript Tables S2A and S2C. The
+[fixed settings](tables/Table_S3_fixed_model_settings.csv) correspond to S2B.
+At explantation the model removes both X → SCN inputs. The code keeps
+the SCN → X term in the X equation.
+
 Primary simulations use the selected adaptive-D fit; architecture comparisons
 use their separately selected fits. Selection uses the same penalized objective,
 including T22/T26 ex vivo residuals. Figure objective displays show `J/10^6`;
@@ -79,6 +94,9 @@ reference separately from the ensemble.
 Behavioral target error bars in Figures 2C, 3F, S1E and S3B use the reported
 SEMs: SP 0.04 h, LP 0.05 h, LD 0.10 h, T22 0.10 h and T26 0.02 h.
 These are distinct from the fitting scales and penalty thresholds.
+In [Figure 2](figures/main/Figure_2.svg), the red, blue and black nodes in A
+represent D, V and X. The circles and squares in B and C distinguish the two
+models. Colors in C–E identify the light schedules.
 Figure 2D/E uses solid D and dashed V curves in its regional-period column;
 the gray dashed line in the ratio column marks one.
 

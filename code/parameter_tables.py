@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 TABLES=ROOT/'tables'
 ARCHES=['D-period-X','coupling-X','V-period-X','joint-DV-period-X']
 LABELS={'D-period-X':'Adaptive D','coupling-X':'Adaptive coupling','V-period-X':'Adaptive V','joint-DV-period-X':'Joint D+V'}
-SYMBOLS={'tau_d0':'τD,0','tau_v0':'τV,0','tau_x0':'τX,0','g_d':'gD','g_x':'gX','g_v':'gV','g_coupling':'gK','gphi_s':'gφ,SCN','gp_s':'gP,SCN','gphi_x':'gφ,X','gp_x':'gP,X','kvd':'KVD,0 (D→V)','kdv':'KDV (repulsive V→D)','kx_d':'KXD','kx_v':'KXV','ksx':'KSX','light_amp':'Light amplitude','v_light_boost':'V light multiplier'}
+SYMBOLS={'tau_d0':'τD,0','tau_v0':'τV,0','tau_x0':'τX,0','g_d':'gD','g_x':'gX','g_v':'gV','g_coupling':'gK','gphi_s':'gφ,SCN','gp_s':'gP,SCN','gphi_x':'gφ,X','gp_x':'gP,X','kvd':'KVD,0 (D→V)','kdv':'KDV (repulsive V→D)','kx_d':'KDX','kx_v':'KVX','ksx':'KX,SCN','light_amp':'Light amplitude','v_light_boost':'V light multiplier'}
 
 def unit(name):
     if name.startswith('tau_') or name in ['g_d','g_x','g_v']:return 'h'
