@@ -76,7 +76,7 @@ def verify():
     missing = [name for name in OUTPUT_PATHS if not (ROOT/name).is_file()]
     if missing:
         raise RuntimeError('Build the reference outputs first: '+', '.join(missing))
-    inputs = json.loads((ROOT/'inputs.json').read_text(encoding='utf-8'))['files']
+    inputs = json.loads((ROOT/'code/inputs.json').read_text(encoding='utf-8'))['files']
     work = (ROOT/'work').resolve()
     work.mkdir(exist_ok=True)
     temporary = Path(tempfile.mkdtemp(prefix='clean-reproduction-', dir=work)).resolve()
@@ -87,7 +87,7 @@ def verify():
     start = time.perf_counter()
     try:
         shutil.copytree(ROOT/'code', clean/'code', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-        for name in ('reproduce.py', 'inputs.json', 'requirements.txt', 'requirements-lock.txt'):
+        for name in ('reproduce.py', 'requirements.txt'):
             shutil.copy2(ROOT/name, clean/name)
         for entry in inputs:
             target = (clean/entry['file']).resolve()

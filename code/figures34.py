@@ -87,10 +87,10 @@ def summary_legend(f,bbox,keys=None):
     h=[Patch(facecolor=OUTPUT_COLORS[k],label=OUTPUT_LABELS[k],alpha=.85) for k in keys]
     return f.legend(handles=h,loc='lower center',bbox_to_anchor=bbox,ncol=4,frameon=False,fontsize=8,handlelength=1.3,columnspacing=1)
 
-def trajectory_pairs(f,spec,tr,conditions_,labels,wspace=.21):
+def trajectory_pairs(f,spec,tr,conditions_,labels,wspace=.21,hspace=.12):
     columns=spec.subgridspec(1,len(conditions_),wspace=wspace)
     for i,c in enumerate(conditions_):
-        pair=columns[i].subgridspec(2,1,hspace=.12)
+        pair=columns[i].subgridspec(2,1,hspace=hspace)
         for ex in [False,True]:
             ax=f.add_subplot(pair[int(ex)])
             doubleplot_axis(ax,tr,c,ex,show_ylabels=i==0,show_xlabel=ex,show_condition=not ex)
@@ -112,11 +112,16 @@ def robustness_panels(axes,ref,order):
     axes[0].axhline(1,color='#666666',ls='--',lw=.95)
     axes[0].set(xticks=range(5),xticklabels=order,ylabel=r'$|\Delta\omega/K_{\rm eff}|$',xlim=(-.5,4.5))
     data,baseline=explant_sensitivity()
+    coupling=data[data.test.eq('coupling')]
+    end=coupling[coupling.coupling_percent.eq(150)]
     for c in ['T22','LD','T26']:
         for signal,mark,ls in [('D','o','-'),('V','^','--')]:
-            q=data[data.test.eq('coupling')&data.region.eq(signal)].sort_values('coupling_percent')
+            q=coupling[coupling.region.eq(signal)].sort_values('coupling_percent')
             axes[1].plot(q.coupling_percent,q[c+'_period_h'],color=COL[c],marker=mark,ms=4,ls=ls,lw=1.25)
-    axes[1].set(xlabel='D–V coupling\n(% reference)',ylabel='Ex vivo period (h)',xticks=[50,100,150])
+        # Label each pair of curves at its final coupling value.
+        axes[1].text(155.5,end[c+'_period_h'].mean(),c,color=COL[c],va='center',fontsize=8)
+    axes[1].set(xlim=(45,173),xlabel='D–V coupling\n(% reference)',ylabel=r'$\it{Ex\ vivo}$ period (h)',xticks=[50,100,150])
+    axes[1].xaxis.labelpad=1.5
     summary=[]
     for c in ['T22','LD','T26']:
         for signal,mark,ls,offset in [('D','o','-',-1.5),('V','^','--',1.5)]:
@@ -129,17 +134,19 @@ def robustness_panels(axes,ref,order):
             p=np.asarray(points)
             axes[2].errorbar(p[:,0]+offset,p[:,1],yerr=np.stack([p[:,1]-p[:,2],p[:,3]-p[:,1]]),color=COL[c],marker=mark,ms=4,ls=ls,lw=1.25,elinewidth=1,capsize=2.2,alpha=.90)
     pd.DataFrame(summary).to_csv(TABLES/'Figure3K_absolute_period_summary.csv',index=False)
-    axes[2].set(xlabel='D memory retained (%)',ylabel='Ex vivo period (h)',xticks=[0,50,100],xlim=(-8,108))
+    axes[2].set(xlabel='D memory retained (%)',ylabel=r'$\it{Ex\ vivo}$ period (h)',xticks=[0,50,100],xlim=(-8,108))
     limits=data[['T22_period_h','LD_period_h','T26_period_h']].to_numpy()
     low,high=float(limits.min()),float(limits.max());pad=max(.15,(high-low)*.08)
-    for ax in axes[1:]:ax.set_ylim(low-pad,high+pad)
+    for ax in axes[1:]:
+        ax.set_ylim(low-pad,high+pad)
+        ax.yaxis.labelpad=1.5
 
 
 def main3():
     tr,ref=full_data();ens=read('perturbation_initial_ensemble.csv');target=plotting_targets()
     order=['LD','SP','LP','T22','T26']
-    f=fig(230);gs=f.add_gridspec(3,1,left=.105,right=.985,top=.962,bottom=.085,height_ratios=[2.13,.70,.70],hspace=.33)
-    trajectory_pairs(f,gs[0],tr,order,'ABCDE')
+    f=fig(224);gs=f.add_gridspec(3,1,left=.105,right=.985,top=.962,bottom=.064,height_ratios=[2.13,.70,.70],hspace=.32)
+    trajectory_pairs(f,gs[0],tr,order,'ABCDE',hspace=.17)
     middle=gs[1].subgridspec(1,3,wspace=.43);axes=[f.add_subplot(middle[i]) for i in range(3)]
     period_summary(axes[0],ref,ens,order,False,['behavior_h'],target)
     axes[0].set_ylabel('Behavioral period (h)')
@@ -147,14 +154,13 @@ def main3():
     phase_summary(axes[2],ref,ens,order,target)
     axes[1].legend(handles=[Patch(facecolor=REG['D'],label='D'),Patch(facecolor=REG['V'],label='V')],loc='upper left',frameon=False,ncol=2,fontsize=8,handlelength=.9,columnspacing=.8,borderaxespad=.3)
     for ax,label in zip(axes,'FGH'):letter(ax,label,x=-.20)
+    axes[1].set_ylabel(r'$\it{Ex\ vivo}$ period (h)',labelpad=1.5)
     write_summary_display('Figure_3',axes)
-    bottom=gs[2].subgridspec(1,3,wspace=.43);axes=[f.add_subplot(bottom[i]) for i in range(3)]
+    bottom=gs[2].subgridspec(1,3,wspace=.41);axes=[f.add_subplot(bottom[i]) for i in range(3)]
     robustness_panels(axes,ref,order)
     for ax,label in zip(axes,'IJK'):letter(ax,label,x=-.20)
-    # Trace and symbol details live in the caption; the compact keys retain
-    # immediate identification of regions and schedule colors.
+    # The D/V line key applies to panels J and K.
     axes[1].legend(handles=[Line2D([],[],marker='o',ms=4,ls='-',color='#555555',label='D'),Line2D([],[],marker='^',ms=4,ls='--',color='#555555',label='V')],frameon=False,ncol=2,loc='lower center',bbox_to_anchor=(.55,1.0),fontsize=8,handlelength=1.3,columnspacing=.8,borderaxespad=0)
-    schedule_legend(figobj=f,bbox=(.54,.006),order=order)
     save(f,'Figure_3')
 
 def main4():

@@ -11,7 +11,7 @@ Outputs (paths from the repository root; run as python code/dephasing.py):
 
 This revision analysis retains rounded Table S2A parameters and simultaneous
 forward-Euler updates; architecture_model.py updates memory before phases.
-See figure_S7/README.md for the numerical comparison and fit interpretation.
+See figure_S7/README.md for plotting instructions.
 """
 import csv
 import math
@@ -192,6 +192,7 @@ def run_analysis(out_dir, table_path=None):
     print(f"Coupling-adaptive fixed variance={results['LD']['D_unc_coup']:.5f}, shifted decoupled D_omega={min(sh_coup):.5f}..{max(sh_coup):.5f} rad^2/d^2")
 
     csv_path = table_path or os.path.join(out_dir, "table_S8_dephasing.csv")
+    os.makedirs(os.path.dirname(os.path.abspath(csv_path)), exist_ok=True)
     with open(csv_path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(csv_rows[0].keys()))
         w.writeheader()

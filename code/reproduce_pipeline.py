@@ -32,7 +32,6 @@ FIGURE_PATHS=[f'figures/{section}/{name}.{ext}'
     for section,names in [('main',[f'Figure_{i}' for i in range(1,5)]),
                           ('supplement',[f'Figure_S{i}' for i in range(1,7)])]
     for name in names for ext in ['pdf','svg','png']]
-FIGURE_PATHS+=['figures/supplement/Technical_appendix.pdf']
 FIGURE_PATHS+=[f'figures/graphical_abstract/Graphical_abstract.{ext}' for ext in ['pdf','svg','png']]
 DOCUMENT_PATHS=[]
 DEPHASING_PATHS=['figure_S7/'+name+'.csv' for name in [
@@ -45,7 +44,7 @@ def main(argv=None):
     parser.add_argument('--cached',action='store_true',help='Reuse fingerprint-checked forward data; still rebuild every figure/table and run checks.')
     parser.add_argument('--verify',action='store_true',help='After rebuilding, independently rerun from only the 19 listed inputs in an isolated copy.')
     args=parser.parse_args(argv);args.refresh_model=not args.cached;started=time.perf_counter()
-    manifest=json.loads((ROOT/'inputs.json').read_text(encoding='utf-8'))
+    manifest=json.loads((ROOT/'code/inputs.json').read_text(encoding='utf-8'))
     for entry in manifest['files']:
         path=ROOT/entry['file']
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=entry['sha256']:
@@ -72,7 +71,7 @@ def main(argv=None):
     if check_again:
         print('Rebuilding Figure 2 step-halving table from full forward runs...',flush=True)
         architecture_sensitivity.validate_convergence(sweep)
-    print('2/4 Rendering four main figures, S1-S6, the appendix and graphical abstract...',flush=True)
+    print('2/4 Rendering four main figures, S1-S6 and the graphical abstract...',flush=True)
     from render_all import render_figures
     render_figures()
     print('3/4 Rebuilding remaining tables and checking numerical results...',flush=True)
