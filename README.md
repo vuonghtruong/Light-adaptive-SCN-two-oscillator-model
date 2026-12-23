@@ -98,7 +98,12 @@ In [Figure 2](figures/main/Figure_2.svg), the red, blue and black nodes in A
 represent D, V and X. The circles and squares in B and C distinguish the two
 models. Colors in C–E identify the light schedules.
 Figure 2D/E uses solid D and dashed V curves in its regional-period column;
-the gray dashed line in the ratio column marks one.
+the gray dashed line in the ratio column marks one. At the fitted gain, D
+led V after SP, LP, LD and T26 and lagged behind V after T22.
+
+The Myung et al. (2015) comparison reuses the 12:12 behavioral control from
+Myung et al. (2012), Figure 4B (Bmal1-ELuc, n = 8). The Azzi et al. (2017)
+ventral SCN periods use the regional sample range of 9–10.
 
 The literature synthesis contains 31 paired condition means. Correlations are
 descriptive, not animal-level estimates. Reporter, study and protocol differ

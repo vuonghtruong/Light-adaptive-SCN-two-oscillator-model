@@ -283,6 +283,12 @@ def main():
  bmal_behavior=myung2012[myung2012.measurement.eq('Behavior')&myung2012.reporter.eq('Bmal1-ELuc')]
  per2_behavior=myung2012[myung2012.measurement.eq('Behavior')&myung2012.reporter.eq('PER2::LUC')]
  checks.append({'test':'Myung2012 Figure 4B behavioral animal n is Bmal1 8 and PER2 4','passed':bool(len(bmal_behavior)==1 and bmal_behavior.n.eq(8).all() and len(per2_behavior)==1 and per2_behavior.n.eq(4).all())})
+ reused=literature[literature.study.eq('Myung et al.')&literature.year.eq(2015)&literature.measurement.eq('Behavior')&literature.condition_label.eq('12:12 LD')]
+ paired=pairs[pairs.study.eq('Myung et al.')&pairs.year.eq(2015)&pairs.condition_label.eq('12:12 LD')]
+ reuse_ok=len(reused)==len(paired)==len(bmal_behavior)==1 and reused.n.iloc[0]==paired.behavior_n.iloc[0]==bmal_behavior.n.iloc[0]==8
+ checks.append({'test':'Myung 2015 series uses the Myung 2012 Bmal1 behavioral control','passed':bool(reuse_ok)})
+ ventral=literature[literature.study.eq('Azzi et al.')&literature.year.eq(2017)&literature.scn_region.eq('V-SCN')&literature.measurement.eq('SCN')]
+ checks.append({'test':'Azzi ventral period sample range','passed':bool(len(ventral)==3 and set(ventral.condition_label)=={'T22','T24','T26'} and ventral.n_note.eq('N=9-10').all())})
  myung_sd={('A-SCN','8:16 LD'):(1.8,5),('P-SCN','8:16 LD'):(1.1,7),('A-SCN','16:8 LD'):(.8,4),('P-SCN','16:8 LD'):(2.5,4)}
  myung_sem_ok=True
  for (region,condition),(sd,n) in myung_sd.items():
@@ -402,10 +408,13 @@ def main():
   sizes=[max(float(m) for child in e.iter() for m in re.findall(r'font-size:\s*([\d.]+)px',child.attrib.get('style',''))) for e in r.iter() if e.tag.endswith('}text') and any('font-size:' in child.attrib.get('style','') for child in e.iter())]
   checks.append({'test':p.name+' enlarged text','passed':bool(sizes and min(sizes)>=7.2-1e-6),'minimum_base_font_pt':min(sizes) if sizes else None})
   if p.stem=='Figure_2':
-   keys=['Dorsal SCN','Ventral SCN','Systemic feedback','Selected fit','Models (B, C)',
-         'Adaptive period','Adaptive coupling','Target (C)','Schedules (C–E)',
-         'DD periods (D, E)','Selected gain (D, E)',*ORDER]
-   checks.append({'test':'Figure 2 component, model, schedule and line keys','passed':all(key in t for key in keys)})
+   keys=['Dorsal SCN','Ventral SCN','Systemic feedback','Selected fit',
+         'Adaptive period','Adaptive coupling','Schedules (C–E)','Selected gain',*ORDER]
+   labels=[''.join(e.itertext()).strip() for e in r.iter() if e.tag.endswith('}text')]
+   removed={'Models (B, C)','Target (C)','DD periods','DD periods (D, E)','Selected gain (D, E)'}
+   key_ok=all(key in labels for key in keys) and not removed.intersection(labels)
+   key_ok=key_ok and any(labels[i:i+3]==['D','V','Selected gain'] for i in range(len(labels)-2))
+   checks.append({'test':'Figure 2 component, model, schedule and line keys','passed':key_ok})
   if p.stem=='Figure_3':checks.append({'test':'Figure 3K no unexplained intact-behavior reference','passed':'intact' not in t.lower()})
  report={'passed':all(c['passed'] for c in checks),'checks':checks};(ROOT/'validation/package_checks.json').write_text(json.dumps(report,indent=2))
  # Export numerical control contrasts from the regenerated simulations.

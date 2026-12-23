@@ -22,7 +22,7 @@
     },
     {
       "file": "data/tcycle_period_observations.csv",
-      "sha256": "f8390cf383c5f646e93b9c996afe04d03e71090235c3142eb2eedc04b5eae933",
+      "sha256": "8f83097fca780d2d737b4f13b740a212230b8b664d6444e467997e0131cae1e9",
       "role": "literature input; Myung values revised 2026-09-29; source/condition and exposure-history reconciliation 2026-10-18"
     },
     {
@@ -92,7 +92,7 @@
     },
     {
       "file": "data/tcycle_selected_scn_behavior_correlation_pairs.csv",
-      "sha256": "85de1547f0dab225f1c732ef50b5c268fe27f064a1ae21a54a71b68fad7460f9",
+      "sha256": "dd9fa50f18f04608cd1c80a11884035c6da62182a975aa00a6a2919f76d07bd3",
       "role": "literature input; Myung values revised 2026-09-29; source/condition and exposure-history reconciliation 2026-10-18"
     }
   ]

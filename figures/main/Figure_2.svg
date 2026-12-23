@@ -7498,7 +7498,7 @@ z
 " style="stroke: #555555; stroke-width: 0.9"/>
    </defs>
    <g>
-    <use xlink:href="#meda67d3b99" x="239.2" y="352.2" style="fill: #555555; stroke: #555555; stroke-width: 0.9"/>
+    <use xlink:href="#meda67d3b99" x="241" y="352.2" style="fill: #555555; stroke: #555555; stroke-width: 0.9"/>
    </g>
   </g>
   <g id="line2d_286">
@@ -7511,50 +7511,45 @@ z
 " style="stroke: #555555; stroke-width: 0.9; stroke-linejoin: miter"/>
    </defs>
    <g>
-    <use xlink:href="#m8c66f0ce00" x="323.1" y="352.2" style="fill: #ffffff; stroke: #555555; stroke-width: 0.9; stroke-linejoin: miter"/>
+    <use xlink:href="#m8c66f0ce00" x="328" y="352.2" style="fill: #ffffff; stroke: #555555; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
   </g>
   <g id="line2d_287">
-   <path d="M 419 352.2 
-L 427 352.2 
-" style="fill: none; stroke: #222222; stroke-width: 1.4"/>
-  </g>
-  <g id="line2d_288">
    <path d="M 248.2 367.6 
 L 260.2 367.6 
 " style="fill: none; stroke: #0072b2; stroke-width: 2.65"/>
   </g>
-  <g id="line2d_289">
+  <g id="line2d_288">
    <path d="M 295.7 367.6 
 L 307.7 367.6 
 " style="fill: none; stroke: #d55e00; stroke-width: 2.65"/>
   </g>
-  <g id="line2d_290">
+  <g id="line2d_289">
    <path d="M 343.2 367.6 
 L 355.2 367.6 
 " style="fill: none; stroke: #525252; stroke-width: 2.65"/>
   </g>
-  <g id="line2d_291">
+  <g id="line2d_290">
    <path d="M 390.7 367.6 
 L 402.7 367.6 
 " style="fill: none; stroke: #009e73; stroke-width: 2.65"/>
   </g>
-  <g id="line2d_292">
+  <g id="line2d_291">
    <path d="M 438.2 367.6 
 L 450.2 367.6 
 " style="fill: none; stroke: #cc79a7; stroke-width: 2.65"/>
   </g>
-  <g id="line2d_293">
-   <path d="M 250.4 496.9 
-L 266.6 496.9 
+  <g id="line2d_292">
+   <path d="M 244.5 496.9 
+L 260.7 496.9 
 " style="fill: none; stroke: #222222; stroke-width: 1.35"/>
   </g>
-  <g id="line2d_294">
-   <path d="M 296.5 496.9 
-L 312.7 496.9 
+  <g id="line2d_293">
+   <path d="M 288 496.9 
+L 304.2 496.9 
 " style="fill: none; stroke-dasharray: 4.995,2.16; stroke-dashoffset: 0; stroke: #222222; stroke-width: 1.35"/>
   </g>
-  <g id="line2d_295">
+  <g id="line2d_294">
    <defs>
     <path id="ma8a129cdcb" d="M 0 2.25 
 C 0.596707 2.25 1.169055 2.012926 1.59099 1.59099 
@@ -7569,7 +7564,7 @@ z
 " style="stroke: #111111; stroke-width: 0.8"/>
    </defs>
    <g>
-    <use xlink:href="#ma8a129cdcb" x="364.4" y="496.9" style="fill: #bdbdbd; stroke: #111111; stroke-width: 0.8"/>
+    <use xlink:href="#ma8a129cdcb" x="340.4" y="496.9" style="fill: #bdbdbd; stroke: #111111; stroke-width: 0.8"/>
    </g>
   </g>
   <g id="text_141">
@@ -7609,46 +7604,37 @@ z
    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="63" y="245.719828" transform="rotate(-0 63 245.719828)">Selected fit</text>
   </g>
   <g id="text_153">
-   <text style="font-weight: 700; font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="171.6" y="354.32175" transform="rotate(-0 171.6 354.32175)">Models (B, C)</text>
+   <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="247.4" y="354.319828" transform="rotate(-0 247.4 354.319828)">Adaptive period</text>
   </g>
   <g id="text_154">
-   <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="245.6" y="354.319828" transform="rotate(-0 245.6 354.319828)">Adaptive period</text>
+   <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="334.5" y="354.271781" transform="rotate(-0 334.5 354.271781)">Adaptive coupling</text>
   </g>
   <g id="text_155">
-   <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="329.6" y="354.271781" transform="rotate(-0 329.6 354.271781)">Adaptive coupling</text>
-  </g>
-  <g id="text_156">
-   <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="430.6" y="354.32175" transform="rotate(-0 430.6 354.32175)">Target (C)</text>
-  </g>
-  <g id="text_157">
    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="171.6" y="369.72175" transform="rotate(-0 171.6 369.72175)">Schedules (C–E)</text>
   </g>
-  <g id="text_158">
+  <g id="text_156">
    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="264.2" y="369.719828" transform="rotate(-0 264.2 369.719828)">SP</text>
   </g>
-  <g id="text_159">
+  <g id="text_157">
    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="311.7" y="369.719828" transform="rotate(-0 311.7 369.719828)">LP</text>
   </g>
-  <g id="text_160">
+  <g id="text_158">
    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="359.2" y="369.719828" transform="rotate(-0 359.2 369.719828)">LD</text>
   </g>
-  <g id="text_161">
+  <g id="text_159">
    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="406.7" y="369.719828" transform="rotate(-0 406.7 369.719828)">T22</text>
   </g>
-  <g id="text_162">
+  <g id="text_160">
    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="454.2" y="369.719828" transform="rotate(-0 454.2 369.719828)">T26</text>
   </g>
+  <g id="text_161">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="264.5" y="499.019828" transform="rotate(-0 264.5 499.019828)">D</text>
+  </g>
+  <g id="text_162">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="308" y="499.019828" transform="rotate(-0 308 499.019828)">V</text>
+  </g>
   <g id="text_163">
-   <text style="font-weight: 700; font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="171.6" y="499.02175" transform="rotate(-0 171.6 499.02175)">DD periods (D, E)</text>
-  </g>
-  <g id="text_164">
-   <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="270.4" y="499.019828" transform="rotate(-0 270.4 499.019828)">D</text>
-  </g>
-  <g id="text_165">
-   <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="316.5" y="499.019828" transform="rotate(-0 316.5 499.019828)">V</text>
-  </g>
-  <g id="text_166">
-   <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="370.4" y="499.02175" transform="rotate(-0 370.4 499.02175)">Selected gain (D, E)</text>
+   <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #222222" x="346.4" y="499.02175" transform="rotate(-0 346.4 499.02175)">Selected gain</text>
   </g>
  </g>
  <defs>

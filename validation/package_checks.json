@@ -227,6 +227,14 @@
       "passed": true
     },
     {
+      "test": "Myung 2015 series uses the Myung 2012 Bmal1 behavioral control",
+      "passed": true
+    },
+    {
+      "test": "Azzi ventral period sample range",
+      "passed": true
+    },
+    {
       "test": "Myung2012 photoperiod regional uncertainty uses source SD divided by sqrt(explant n)",
       "passed": true
     },

@@ -160,27 +160,24 @@ def add_figure2_keys(f):
     # B uses architecture symbols only. The star is the selected solution.
     symbol(55.8,243.6,'*',ms=7.4,mew=.55)
     label(63.0,243.6,'Selected fit')
-    # Directly below C, link grayscale shapes to both comparison panels.
+    # Center the two architecture symbols above the schedule key.
     y=352.2
-    label(171.6,y,'Models (B, C)','bold')
-    symbol(239.2,y,'o',c='#555555',ms=4.5)
-    label(245.6,y,'Adaptive period')
-    symbol(323.1,y,'s',c='#555555',face='white',ms=4.6)
-    label(329.6,y,'Adaptive coupling')
-    line(419.0,y,427.0,lw=1.4)
-    label(430.6,y,'Target (C)')
+    symbol(241.0,y,'o',c='#555555',ms=4.5)
+    label(247.4,y,'Adaptive period')
+    symbol(328.0,y,'s',c='#555555',face='white',ms=4.6)
+    label(334.5,y,'Adaptive coupling')
     y=367.6
     label(171.6,y,'Schedules (C–E)','bold')
     for i,key in enumerate(ORDER):
         x=248.2+47.5*i
         line(x,y,x+12,color=COL[key],lw=2.65)
         label(x+16.0,y,key)
+    # Center the D/V line samples and selected-gain marker between D and E.
     y=496.9
-    label(171.6,y,'DD periods (D, E)','bold')
-    line(250.4,y,266.6);label(270.4,y,'D')
-    line(296.5,y,312.7,ls='--');label(316.5,y,'V')
-    symbol(364.4,y,'o',c='#111111',face='#bdbdbd',ms=4.5,mew=.8)
-    label(370.4,y,'Selected gain (D, E)')
+    line(244.5,y,260.7);label(264.5,y,'D')
+    line(288.0,y,304.2,ls='--');label(308.0,y,'V')
+    symbol(340.4,y,'o',c='#111111',face='#bdbdbd',ms=4.5,mew=.8)
+    label(346.4,y,'Selected gain')
 
 
 def main2():
